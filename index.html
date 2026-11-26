@@ -12,26 +12,22 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
 <style>
-:root{
-  color-scheme:dark;
+:root {
+  color-scheme: dark;
   --bg:#100c08;
   --panel:#19120c;
-  --panel2:#21170e;
-  --panel3:#2b1e12;
   --line:#44301d;
   --gold:#d7a84b;
   --gold2:#f0cc79;
-  --brown:#9b6938;
   --text:#f4ead9;
   --muted:#b5a38d;
   --dim:#796b5a;
   --green:#83b77b;
-  --red:#d77c6c;
-  --shadow:0 12px 34px #0005
+  --shadow:0 12px 34px #0005;
 }
 
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:12px}
 body{
   margin:0;
   background:radial-gradient(ellipse at 50% -10%,#382514 0,#100c08 48%);
@@ -41,57 +37,43 @@ body{
 button,input,select{font:inherit}
 button{cursor:pointer}
 a{color:inherit}
-
+#top{position:absolute;top:0}
 #app{
   width:min(100% - 24px,1040px);
   margin:0 auto;
-  padding:24px 0 40px
+  padding:20px 0 24px
 }
 
 .topbar{
-  display:flex;
-  align-items:center;
+  display:flex;align-items:center;
   justify-content:space-between;
-  gap:12px;
-  margin-bottom:16px
+  gap:10px;margin-bottom:13px
 }
-.brand{display:flex;align-items:center;gap:11px}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
 .brand-mark{
-  width:42px;height:42px;border-radius:13px;
+  width:38px;height:38px;border-radius:11px;
   display:grid;place-items:center;
   background:linear-gradient(145deg,#f0cc79,#98652d);
-  color:#211407;font-size:21px;
-  box-shadow:0 5px 18px #0005
+  color:#211407;font-size:19px;flex:none
 }
 .eyebrow{
-  font-size:10px;letter-spacing:.2em;
+  font-size:9px;letter-spacing:.18em;
   color:var(--gold);font-weight:800
 }
-.brand-name{
-  font-size:18px;font-weight:800;
-  letter-spacing:.12em
-}
-.top-actions{display:flex;align-items:center;gap:8px}
+.brand-name{font-size:17px;font-weight:800;letter-spacing:.12em}
+.top-actions{display:flex;align-items:center;gap:7px}
 .sync{
-  display:flex;align-items:center;gap:7px;
-  color:var(--muted);font-size:11px
+  display:flex;align-items:center;gap:6px;
+  color:var(--muted);font-size:10px
 }
-.dot{
-  width:7px;height:7px;border-radius:50%;
-  background:var(--dim)
-}
-.dot.live{
-  background:var(--green);
-  box-shadow:0 0 10px #83b77b99
-}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--dim);flex:none}
+.dot.live{background:var(--green);box-shadow:0 0 10px #83b77b99}
 .btn{
-  border:1px solid var(--line);
-  background:#24190f;color:var(--text);
-  border-radius:10px;padding:10px 13px;
-  font-size:11px;font-weight:800;
-  display:inline-flex;align-items:center;
-  justify-content:center;gap:8px;
-  text-decoration:none;transition:.15s
+  border:1px solid var(--line);background:#24190f;
+  color:var(--text);border-radius:9px;
+  padding:9px 11px;font-size:10px;font-weight:800;
+  display:inline-flex;align-items:center;justify-content:center;
+  gap:7px;text-decoration:none;transition:.15s
 }
 .btn:hover{border-color:var(--gold);transform:translateY(-1px)}
 .btn.gold{
@@ -102,52 +84,49 @@ a{color:inherit}
 
 .hero{
   position:relative;overflow:hidden;
-  border:1px solid #76532d;border-radius:22px;
-  padding:30px;
+  border:1px solid #76532d;border-radius:18px;
+  padding:23px;
   background:linear-gradient(110deg,#24180e 0%,#17100a 65%,#30200f 100%);
-  box-shadow:var(--shadow);margin-bottom:16px
+  box-shadow:var(--shadow);margin-bottom:12px
 }
 .hero:after{
-  content:"♞";position:absolute;
-  right:30px;top:-35px;font-size:190px;
-  line-height:1;color:#d7a84b0b;
-  pointer-events:none
+  content:"♞";position:absolute;right:20px;top:-26px;
+  font-size:150px;line-height:1;
+  color:#d7a84b0b;pointer-events:none
 }
 .hero-inner{position:relative;z-index:1;max-width:650px}
 .hero-kicker{
-  color:var(--gold2);font-size:10px;
-  font-weight:800;letter-spacing:.22em
+  color:var(--gold2);font-size:9px;
+  font-weight:800;letter-spacing:.2em
 }
 .hero h1{
-  font-size:clamp(32px,7vw,54px);
-  line-height:1.05;letter-spacing:.11em;
-  margin:10px 0 8px;font-weight:800
+  font-size:clamp(29px,6vw,48px);
+  line-height:1.05;letter-spacing:.1em;
+  margin:9px 0 7px;font-weight:800
 }
 .hero p{
-  color:var(--muted);font-size:13px;
-  line-height:1.7;max-width:560px;margin:0
+  color:var(--muted);font-size:12px;line-height:1.65;
+  max-width:620px;margin:0;
+  white-space:pre-line;overflow-wrap:anywhere
 }
-.hero-meta{
-  display:flex;gap:8px;flex-wrap:wrap;margin-top:17px
-}
+.hero-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:13px}
 .pill{
   display:inline-flex;align-items:center;gap:6px;
   border:1px solid #72512d;background:#1c140c;
   color:#dfc18b;border-radius:999px;
-  padding:6px 9px;font-size:10px;font-weight:700
+  padding:6px 8px;font-size:9px;font-weight:700
 }
-.hero-buttons{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+.hero-buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
 
 .grid{
   display:grid;
   grid-template-columns:repeat(12,minmax(0,1fr));
-  gap:14px
+  gap:11px
 }
 .card{
   background:linear-gradient(145deg,#1d150e,#17110b);
-  border:1px solid var(--line);
-  border-radius:16px;padding:17px;
-  box-shadow:var(--shadow);min-width:0
+  border:1px solid var(--line);border-radius:14px;
+  padding:14px;box-shadow:var(--shadow);min-width:0
 }
 .span-12{grid-column:span 12}
 .span-8{grid-column:span 8}
@@ -156,49 +135,42 @@ a{color:inherit}
 .section-head{
   display:flex;align-items:center;
   justify-content:space-between;
-  gap:10px;margin-bottom:14px
+  gap:8px;margin-bottom:11px
 }
 .section-title{
-  font-size:12px;font-weight:800;
-  letter-spacing:.12em;text-transform:uppercase;
-  display:flex;align-items:center;gap:9px
+  font-size:11px;font-weight:800;letter-spacing:.1em;
+  text-transform:uppercase;display:flex;
+  align-items:center;gap:8px;margin:0
 }
 .section-title i{color:var(--gold)}
 .tag{
-  font:600 9px "IBM Plex Mono",monospace;
+  font:600 8px "IBM Plex Mono",monospace;
   color:var(--gold2);background:#302213;
-  border:1px solid #604522;
-  border-radius:6px;padding:5px 7px
+  border:1px solid #604522;border-radius:6px;
+  padding:5px 6px;white-space:nowrap
 }
 .stats{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:10px
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px
 }
 .stat{
-  padding:14px;border:1px solid #49331e;
-  border-radius:12px;background:#17110b
+  padding:11px;border:1px solid #49331e;
+  border-radius:10px;background:#17110b;min-width:0
 }
 .stat-label{
-  font-size:10px;color:var(--muted);
-  display:flex;align-items:center;gap:7px
+  font-size:9px;color:var(--muted);
+  display:flex;align-items:center;gap:6px
 }
 .stat-value{
-  font:700 clamp(20px,3vw,28px) "IBM Plex Mono",monospace;
-  margin-top:9px;color:var(--gold2)
+  font:700 clamp(19px,3vw,25px) "IBM Plex Mono",monospace;
+  margin-top:7px;color:var(--gold2);overflow-wrap:anywhere
 }
-.stat-sub{
-  font-size:9px;color:var(--dim);
-  margin-top:5px;line-height:1.4
-}
+.stat-sub{font-size:8px;color:var(--dim);margin-top:4px;line-height:1.4}
 .muted{color:var(--muted)}
-.small{font-size:10px}
+.small{font-size:9px}
 .mono{font-family:"IBM Plex Mono",monospace}
 
-.progress{
-  height:8px;border-radius:20px;
-  background:#382719;overflow:hidden
-}
+.progress{height:7px;border-radius:20px;background:#382719;overflow:hidden}
 .progress span{
   height:100%;display:block;
   background:linear-gradient(90deg,#9b6938,#f0cc79);
@@ -206,684 +178,409 @@ a{color:inherit}
 }
 .goal-line{
   display:flex;justify-content:space-between;
-  gap:10px;align-items:center;margin:12px 0 8px
+  gap:8px;align-items:center;margin:10px 0 7px
 }
-.goal-big{
-  font:700 24px "IBM Plex Mono",monospace;
-  color:var(--gold2)
-}
-.milestones{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
+.goal-big{font:700 21px "IBM Plex Mono",monospace;color:var(--gold2)}
+.milestones{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
 .milestone{
-  border:1px solid var(--line);border-radius:8px;
-  padding:6px 8px;color:var(--dim);font-size:9px
+  border:1px solid var(--line);border-radius:7px;
+  padding:5px 7px;color:var(--dim);font-size:8px
 }
-.milestone.done{
-  color:var(--green);border-color:#466440;
-  background:#182116
-}
+.milestone.done{color:var(--green);border-color:#466440;background:#182116}
 
-.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.toolbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .field{
   background:#100c08;border:1px solid #59402a;
-  border-radius:9px;color:var(--text);
-  padding:10px 11px;font-size:11px;
-  outline:none;min-width:0
+  border-radius:8px;color:var(--text);
+  padding:9px 10px;font-size:10px;outline:none;min-width:0
 }
 .field:focus{border-color:var(--gold)}
-.search{flex:1;min-width:170px}
+.search{flex:1;min-width:145px}
 .tabs{display:flex;gap:5px;flex-wrap:wrap}
 .tab{
   border:1px solid var(--line);background:#17110b;
-  color:var(--muted);padding:7px 10px;
-  border-radius:8px;font-size:10px
+  color:var(--muted);padding:7px 9px;
+  border-radius:7px;font-size:9px
 }
-.tab.active{
-  background:#4a3218;border-color:var(--gold);
-  color:var(--gold2)
-}
+.tab.active{background:#4a3218;border-color:var(--gold);color:var(--gold2)}
 
-.member-list{max-height:540px;overflow:auto;padding-right:4px}
+.member-list{max-height:500px;overflow:auto;padding-right:3px}
 .member{
-  display:flex;align-items:center;gap:10px;
-  padding:10px 2px;border-bottom:1px solid #332416;
+  display:flex;align-items:center;gap:8px;
+  padding:8px 2px;border-bottom:1px solid #332416;
   text-decoration:none;min-width:0
 }
 .member:last-child{border-bottom:0}
 .avatar{
-  width:36px;height:36px;border-radius:10px;
-  object-fit:cover;background:#3b2a19;
-  display:grid;place-items:center;
-  color:var(--gold2);font-weight:800;flex:none
+  width:31px;height:31px;border-radius:9px;
+  background:#3b2a19;display:grid;place-items:center;
+  color:var(--gold2);font-weight:800;flex:none;font-size:11px
 }
 .member-main{min-width:0;flex:1}
 .username{
-  font-size:11px;font-weight:800;
-  overflow:hidden;text-overflow:ellipsis;
-  white-space:nowrap
+  font-size:10px;font-weight:800;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap
 }
-.member-meta{font-size:9px;color:var(--dim);margin-top:4px}
+.member-meta{font-size:8px;color:var(--dim);margin-top:3px}
 .rating{
-  text-align:right;
-  font:600 12px "IBM Plex Mono",monospace;
+  text-align:right;font:600 11px "IBM Plex Mono",monospace;
   color:var(--gold2);white-space:nowrap
 }
 .rating small{
   display:block;color:var(--muted);
-  font:9px "DM Sans",sans-serif;margin-top:3px
+  font:8px "DM Sans",sans-serif;margin-top:2px
 }
 .title{
-  font-size:8px;background:#68451f;
-  color:#ffdfa0;padding:2px 5px;
-  border-radius:4px;margin-left:4px
+  font-size:7px;background:#68451f;color:#ffdfa0;
+  padding:2px 4px;border-radius:4px;margin-left:3px
 }
 .empty{
-  padding:25px 10px;text-align:center;
-  color:var(--dim);font-size:11px;
-  border:1px dashed #4a3520;border-radius:10px
+  padding:20px 9px;text-align:center;color:var(--dim);
+  font-size:10px;border:1px dashed #4a3520;
+  border-radius:9px;line-height:1.5
 }
-.staff{display:flex;gap:7px;flex-wrap:wrap}
-.staff a{
-  font-size:10px;text-decoration:none;
-  padding:8px 10px;border:1px solid var(--line);
-  background:#21170e;border-radius:8px
+.staff{display:flex;gap:6px;flex-wrap:wrap}
+.staff a,.quick-link{
+  font-size:9px;text-decoration:none;padding:8px 9px;
+  border:1px solid var(--line);background:#21170e;
+  border-radius:8px;display:inline-flex;align-items:center;gap:6px
 }
-.match{padding:11px 0;border-bottom:1px solid #332416}
+.match{padding:9px 0;border-bottom:1px solid #332416}
 .match:last-child{border:0}
-.match-name{font-size:11px;font-weight:700}
-.match-meta{font-size:9px;color:var(--muted);margin-top:5px}
+.match-name{font-size:10px;font-weight:700}
+.match-meta{font-size:8px;color:var(--muted);margin-top:4px}
 .clock-grid{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:8px
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px
 }
-.city{
-  padding:10px;border-radius:10px;
-  background:#17110b;border:1px solid #392818
-}
-.city-name{font-size:9px;color:var(--muted)}
-.city-time{
-  font:600 15px "IBM Plex Mono",monospace;
-  margin-top:5px;color:var(--gold2)
-}
-.city-date{font-size:9px;color:var(--dim);margin-top:3px}
+.city{padding:9px;border-radius:9px;background:#17110b;border:1px solid #392818}
+.city-name{font-size:8px;color:var(--muted)}
+.city-time{font:600 13px "IBM Plex Mono",monospace;margin-top:4px;color:var(--gold2)}
+.city-date{font-size:8px;color:var(--dim);margin-top:3px}
 .notice{
-  padding:10px 12px;background:#24190f;
-  border:1px solid #5b4024;border-radius:10px;
-  color:#cbb18b;font-size:10px;
-  line-height:1.6;margin-top:12px
+  padding:9px 10px;background:#24190f;
+  border:1px solid #5b4024;border-radius:9px;
+  color:#cbb18b;font-size:9px;line-height:1.55;margin-top:10px
 }
-.footer{
-  text-align:center;color:var(--dim);
-  font-size:9px;padding:24px 0 8px
+.quick-links{display:flex;gap:7px;flex-wrap:wrap}
+.invite-box{
+  background:#120d08;border:1px solid #44301d;
+  border-radius:9px;padding:10px;color:var(--muted);
+  font-size:10px;line-height:1.55;overflow-wrap:anywhere
 }
+.footer{text-align:center;color:var(--dim);font-size:8px;padding:18px 0 8px;line-height:1.7}
+.back-top{margin-top:10px}
 .error{color:#e99b8d}
-.hide{display:none!important}
 
 @media(max-width:720px){
-  #app{width:min(100% - 18px,560px);padding-top:14px}
+  #app{width:min(100% - 16px,560px);padding-top:12px}
   .span-8,.span-6,.span-4{grid-column:span 12}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .clock-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .hero{padding:23px 18px}
-  .hero:after{right:5px;font-size:140px}
+  .hero{padding:18px 14px}
+  .hero:after{right:2px;font-size:115px}
   .topbar{align-items:flex-start}
-  .sync{max-width:115px;text-align:right;line-height:1.4}
-  .card{padding:14px}
+  .sync{max-width:100px;text-align:right;line-height:1.35}
+  .card{padding:12px}
 }
-
-/* =================================
-   MENTALIST — COMPACT CHESS.COM MODE
-   Optimized for a ~325px sidebar
-================================= */
-
-@media (max-width: 400px) {
-
-  #app {
-    width: calc(100% - 12px) !important;
-    max-width: 100% !important;
-    padding: 8px 0 16px !important;
-    margin: 0 auto !important;
-  }
-
-  .topbar {
-    gap: 5px;
-    margin-bottom: 9px;
-  }
-
-  .brand {
-    gap: 7px;
-  }
-
-  .brand-mark {
-    width: 32px;
-    height: 32px;
-    font-size: 15px;
-    border-radius: 9px;
-  }
-
-  .eyebrow {
-    font-size: 8px;
-    letter-spacing: 1.5px;
-  }
-
-  .brand-name {
-    font-size: 14px;
-    letter-spacing: 2px;
-  }
-
-  .sync {
-    font-size: 9px;
-    gap: 4px;
-  }
-
-  .btn {
-    padding: 8px 9px;
-    font-size: 9px;
-    border-radius: 8px;
-  }
-
-  .hero {
-    padding: 16px 13px;
-    border-radius: 14px;
-    margin-bottom: 9px;
-  }
-
-  .hero:after {
-    font-size: 100px;
-    right: 0;
-    top: -12px;
-  }
-
-  .hero-kicker {
-    font-size: 8px;
-    letter-spacing: 1.5px;
-  }
-
-  .hero h1 {
-    font-size: 27px;
-    letter-spacing: 3px;
-    margin: 8px 0 6px;
-  }
-
-  .hero p {
-    font-size: 10px;
-    line-height: 1.55;
-  }
-
-  .hero-meta {
-    gap: 5px;
-    margin-top: 10px;
-  }
-
-  .pill {
-    padding: 5px 7px;
-    font-size: 8px;
-    gap: 4px;
-  }
-
-  .hero-buttons {
-    gap: 6px;
-    margin-top: 12px;
-  }
-
-  .grid {
-    gap: 9px;
-  }
-
-  .card {
-    padding: 11px;
-    border-radius: 12px;
-  }
-
-  .section-head {
-    margin-bottom: 9px;
-    gap: 5px;
-  }
-
-  .section-title {
-    font-size: 10px;
-    letter-spacing: 1px;
-    gap: 6px;
-  }
-
-  .tag {
-    font-size: 8px;
-    padding: 4px 5px;
-  }
-
-  .stats {
-    gap: 6px;
-  }
-
-  .stat {
-    padding: 9px;
-    border-radius: 9px;
-  }
-
-  .stat-label {
-    font-size: 8px;
-    gap: 4px;
-  }
-
-  .stat-value {
-    font-size: 19px;
-    margin-top: 6px;
-  }
-
-  .stat-sub {
-    font-size: 8px;
-    margin-top: 3px;
-  }
-
-  .goal-big {
-    font-size: 19px;
-  }
-
-  .goal-line {
-    margin: 8px 0 6px;
-  }
-
-  .milestones {
-    gap: 4px;
-    margin-top: 8px;
-  }
-
-  .milestone {
-    font-size: 8px;
-    padding: 4px 6px;
-  }
-
-  .toolbar {
-    gap: 5px;
-    margin-bottom: 8px;
-  }
-
-  .field {
-    padding: 8px;
-    font-size: 9px;
-  }
-
-  .search {
-    min-width: 100%;
-  }
-
-  .member-list {
-    max-height: 350px;
-  }
-
-  .member {
-    gap: 7px;
-    padding: 7px 1px;
-  }
-
-  .avatar {
-    width: 29px;
-    height: 29px;
-    border-radius: 8px;
-    font-size: 11px;
-  }
-
-  .username {
-    font-size: 9px;
-  }
-
-  .member-meta {
-    font-size: 8px;
-    margin-top: 2px;
-  }
-
-  .rating {
-    font-size: 10px;
-  }
-
-  .rating small {
-    font-size: 7px;
-  }
-
-  .title {
-    font-size: 7px;
-  }
-
-  .staff {
-    gap: 5px;
-  }
-
-  .staff a {
-    font-size: 8px;
-    padding: 6px 7px;
-  }
-
-  .match {
-    padding: 8px 0;
-  }
-
-  .match-name {
-    font-size: 9px;
-  }
-
-  .match-meta {
-    font-size: 8px;
-    margin-top: 3px;
-  }
-
-  .clock-grid {
-    gap: 5px;
-  }
-
-  .city {
-    padding: 8px;
-    border-radius: 8px;
-  }
-
-  .city-name,
-  .city-date {
-    font-size: 8px;
-  }
-
-  .city-time {
-    font-size: 12px;
-    margin-top: 3px;
-  }
-
-  .notice {
-    padding: 8px;
-    font-size: 8px;
-    margin-top: 8px;
-  }
-
-  .footer {
-    font-size: 8px;
-    padding: 14px 0 5px;
-  }
+@media(max-width:400px){
+  #app{width:calc(100% - 12px);padding:8px 0 15px}
+  .topbar{gap:5px;margin-bottom:9px}
+  .brand{gap:7px}
+  .brand-mark{width:32px;height:32px;font-size:15px;border-radius:9px}
+  .eyebrow{font-size:8px;letter-spacing:1.4px}
+  .brand-name{font-size:14px;letter-spacing:2px}
+  .sync{font-size:8px;gap:4px}
+  .btn{padding:8px 9px;font-size:9px;border-radius:8px}
+  .hero{padding:15px 12px;border-radius:13px;margin-bottom:9px}
+  .hero:after{font-size:95px;right:0;top:-10px}
+  .hero-kicker{font-size:8px;letter-spacing:1.4px}
+  .hero h1{font-size:26px;letter-spacing:3px;margin:8px 0 6px}
+  .hero p{font-size:10px;line-height:1.55}
+  .hero-meta{gap:5px;margin-top:9px}
+  .pill{padding:5px 7px;font-size:8px;gap:4px}
+  .hero-buttons{gap:6px;margin-top:11px}
+  .grid{gap:8px}
+  .card{padding:10px;border-radius:11px}
+  .section-head{margin-bottom:8px;gap:5px}
+  .section-title{font-size:9px;letter-spacing:.8px;gap:6px}
+  .tag{font-size:7px;padding:4px 5px}
+  .stats{gap:5px}
+  .stat{padding:8px;border-radius:8px}
+  .stat-label{font-size:8px;gap:4px}
+  .stat-value{font-size:18px;margin-top:5px}
+  .stat-sub{font-size:7px;margin-top:3px}
+  .goal-big{font-size:18px}
+  .goal-line{margin:7px 0 5px}
+  .milestones{gap:4px;margin-top:7px}
+  .milestone{font-size:7px;padding:4px 5px}
+  .toolbar{gap:5px;margin-bottom:7px}
+  .field{padding:7px;font-size:9px}
+  .search{min-width:100%}
+  .member-list{max-height:340px}
+  .member{gap:6px;padding:7px 1px}
+  .avatar{width:27px;height:27px;border-radius:7px;font-size:10px}
+  .username{font-size:9px}
+  .member-meta{font-size:7px;margin-top:2px}
+  .rating{font-size:9px}
+  .rating small{font-size:7px}
+  .title{font-size:6px}
+  .staff{gap:4px}
+  .staff a,.quick-link{font-size:8px;padding:6px 7px}
+  .match{padding:7px 0}
+  .match-name{font-size:9px}
+  .match-meta{font-size:7px;margin-top:3px}
+  .clock-grid{gap:5px}
+  .city{padding:7px;border-radius:7px}
+  .city-name,.city-date{font-size:7px}
+  .city-time{font-size:11px;margin-top:3px}
+  .notice{padding:7px;font-size:8px;margin-top:7px}
+  .invite-box{font-size:9px;padding:8px}
+  .footer{font-size:7px;padding:12px 0 4px}
 }
-
 </style>
 </head>
 
 <body>
+<div id="top"></div>
 <main id="app">
 
 <header class="topbar">
-  <div class="brand">
-    <div class="brand-mark"><i class="fa-solid fa-chess-knight"></i></div>
-    <div>
-      <div class="eyebrow">CLUB COMMAND CENTER</div>
-      <div class="brand-name">MENTALIST</div>
-    </div>
+ <div class="brand">
+  <div class="brand-mark"><i class="fa-solid fa-chess-knight"></i></div>
+  <div>
+   <div class="eyebrow">CLUB COMMAND CENTER</div>
+   <div class="brand-name">MENTALIST</div>
   </div>
-  <div class="top-actions">
-    <div class="sync" id="sync">
-      <span class="dot"></span><span>Connecting…</span>
-    </div>
-    <button class="btn" id="refresh">
-      <i class="fa-solid fa-rotate-right"></i><span>REFRESH</span>
-    </button>
-  </div>
+ </div>
+ <div class="top-actions">
+  <div class="sync" id="sync"><span class="dot"></span><span>Connecting…</span></div>
+  <button class="btn" id="refresh"><i class="fa-solid fa-rotate-right"></i><span>REFRESH</span></button>
+ </div>
 </header>
 
 <section class="hero">
-  <div class="hero-inner">
-    <div class="hero-kicker">THINK SHARPER. PLAY STRONGER.</div>
-    <h1>MENTALIST</h1>
-    <p id="description">
-      A community for competitive chess, blitz and bullet arenas,
-      team events, and good company. Join the club and make your next move count.
-    </p>
-    <div class="hero-meta">
-      <span class="pill"><i class="fa-solid fa-globe"></i><span id="visibility">PUBLIC CLUB</span></span>
-      <span class="pill"><i class="fa-solid fa-calendar"></i><span id="created">ESTABLISHED —</span></span>
-      <span class="pill"><i class="fa-solid fa-chess"></i> CHESS COMMUNITY</span>
-    </div>
-    <div class="hero-buttons">
-      <a class="btn gold" href="https://www.chess.com/club/mentalist/join" target="_blank" rel="noopener">
-        <i class="fa-solid fa-user-plus"></i> JOIN MENTALIST
-      </a>
-      <a class="btn" href="https://www.chess.com/club/mentalist" target="_blank" rel="noopener">
-        <i class="fa-solid fa-arrow-up-right-from-square"></i> OPEN CLUB
-      </a>
-    </div>
+ <div class="hero-inner">
+  <div class="hero-kicker">THINK SHARPER. PLAY STRONGER.</div>
+  <h1>MENTALIST</h1>
+  <p id="description">A community for competitive chess, blitz and bullet arenas, team events, and good company. Join the club and make your next move count.</p>
+  <div class="hero-meta">
+   <span class="pill"><i class="fa-solid fa-globe"></i><span id="visibility">PUBLIC CLUB</span></span>
+   <span class="pill"><i class="fa-solid fa-calendar"></i><span id="created">ESTABLISHED —</span></span>
+   <span class="pill"><i class="fa-solid fa-chess"></i> CHESS COMMUNITY</span>
   </div>
+  <div class="hero-buttons">
+   <a class="btn gold" href="https://www.chess.com/club/mentalist/join" target="_blank" rel="noopener"><i class="fa-solid fa-user-plus"></i> JOIN MENTALIST</a>
+   <a class="btn" href="https://www.chess.com/club/mentalist" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> OPEN CLUB</a>
+  </div>
+ </div>
 </section>
 
 <div class="grid">
 
 <section class="card span-12">
-  <div class="section-head">
-    <h2 class="section-title"><i class="fa-solid fa-chart-line"></i> Club overview</h2>
-    <span class="tag" id="dataStatus">WAITING FOR DATA</span>
-  </div>
-  <div class="stats">
-    <div class="stat">
-      <div class="stat-label"><i class="fa-solid fa-users"></i> Members</div>
-      <div class="stat-value" id="membersCount">—</div>
-      <div class="stat-sub">Current published club count</div>
-    </div>
-    <div class="stat">
-      <div class="stat-label"><i class="fa-solid fa-bolt"></i> Active this week</div>
-      <div class="stat-value" id="activeCount">—</div>
-      <div class="stat-sub">Chess.com weekly club activity</div>
-    </div>
-    <div class="stat">
-      <div class="stat-label"><i class="fa-solid fa-chart-column"></i> Avg. daily rating</div>
-      <div class="stat-value" id="averageRating">—</div>
-      <div class="stat-sub">Club profile statistic</div>
-    </div>
-    <div class="stat">
-      <div class="stat-label"><i class="fa-solid fa-user-plus"></i> Joined in 7 days</div>
-      <div class="stat-value" id="joined7">—</div>
-      <div class="stat-sub">Calculated from published join dates</div>
-    </div>
-  </div>
-  <div class="notice">
-    Chess.com controls when its public API cache updates.
-    Refresh requests the latest available response; it cannot force
-    Chess.com to publish new data instantly.
-  </div>
+ <div class="section-head">
+  <h2 class="section-title"><i class="fa-solid fa-chart-line"></i> Club overview</h2>
+  <span class="tag" id="dataStatus">WAITING FOR DATA</span>
+ </div>
+ <div class="stats">
+  <div class="stat"><div class="stat-label"><i class="fa-solid fa-users"></i> Members</div><div class="stat-value" id="membersCount">—</div><div class="stat-sub">Published club membership</div></div>
+  <div class="stat"><div class="stat-label"><i class="fa-solid fa-bolt"></i> Active weekly</div><div class="stat-value" id="activeCount">—</div><div class="stat-sub">Weekly club activity</div></div>
+  <div class="stat"><div class="stat-label"><i class="fa-solid fa-chart-column"></i> Avg. daily rating</div><div class="stat-value" id="averageRating">—</div><div class="stat-sub">Chess.com club statistic</div></div>
+  <div class="stat"><div class="stat-label"><i class="fa-solid fa-user-plus"></i> Joined in 7 days</div><div class="stat-value" id="joined7">—</div><div class="stat-sub">Based on available join dates</div></div>
+ </div>
+ <div class="notice">Chess.com controls its public API cache. Refresh requests the latest available data but cannot force an immediate upstream update.</div>
 </section>
 
 <section class="card span-6">
-  <div class="section-head">
-    <h2 class="section-title"><i class="fa-solid fa-bullseye"></i> Growth tracker</h2>
-    <span class="tag" id="nextGoal">NEXT: —</span>
-  </div>
-  <div class="goal-line">
-    <div>
-      <div class="small muted">NEXT MEMBERSHIP MILESTONE</div>
-      <div class="goal-big" id="goalValue">— / —</div>
-    </div>
-    <div class="goal-big" id="goalPct">—</div>
-  </div>
-  <div class="progress"><span id="goalBar" style="width:0%"></span></div>
-  <div class="goal-line small muted">
-    <span id="goalRemaining">Waiting for member count</span>
-    <span>MEMBERS</span>
-  </div>
-  <div class="milestones" id="milestones"></div>
+ <div class="section-head"><h2 class="section-title"><i class="fa-solid fa-chart-pie"></i> Activity pulse</h2><span class="tag">MEMBER ACTIVITY</span></div>
+ <div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+  <div class="stat"><div class="stat-label">Weekly</div><div class="stat-value" id="weeklyActivity">—</div><div class="stat-sub">Active members</div></div>
+  <div class="stat"><div class="stat-label">Monthly</div><div class="stat-value" id="monthlyActivity">—</div><div class="stat-sub">Active members</div></div>
+  <div class="stat"><div class="stat-label">All-time</div><div class="stat-value" id="allActivity">—</div><div class="stat-sub">Activity list</div></div>
+ </div>
+ <p class="small muted" style="line-height:1.5;margin:10px 0 0">Chess.com activity lists are not a complete game history; activity can include visits and interactions with club pages.</p>
 </section>
 
 <section class="card span-6">
-  <div class="section-head">
-    <h2 class="section-title"><i class="fa-solid fa-ranking-star"></i> Top players</h2>
-    <span class="tag">MEMBER RATINGS</span>
-  </div>
-  <div class="tabs" id="ratingTabs">
-    <button class="tab active" data-mode="blitz">Blitz</button>
-    <button class="tab" data-mode="bullet">Bullet</button>
-    <button class="tab" data-mode="rapid">Rapid</button>
-    <button class="tab" data-mode="daily">Daily</button>
-  </div>
-  <div id="leaderboard" style="margin-top:10px">
-    <div class="empty">Player ratings load after club members.</div>
-  </div>
+ <div class="section-head"><h2 class="section-title"><i class="fa-solid fa-bullseye"></i> Growth tracker</h2><span class="tag" id="nextGoal">NEXT: —</span></div>
+ <div class="goal-line">
+  <div><div class="small muted">NEXT MEMBERSHIP MILESTONE</div><div class="goal-big" id="goalValue">— / —</div></div>
+  <div class="goal-big" id="goalPct">—</div>
+ </div>
+ <div class="progress"><span id="goalBar" style="width:0%"></span></div>
+ <div class="goal-line small muted"><span id="goalRemaining">Waiting for member count</span><span>MEMBERS</span></div>
+ <div class="milestones" id="milestones"></div>
+</section>
+
+<section class="card span-6">
+ <div class="section-head"><h2 class="section-title"><i class="fa-solid fa-ranking-star"></i> Top players</h2><span class="tag">MEMBER RATINGS</span></div>
+ <div class="tabs" id="ratingTabs">
+  <button class="tab active" data-mode="blitz">Blitz</button>
+  <button class="tab" data-mode="bullet">Bullet</button>
+  <button class="tab" data-mode="rapid">Rapid</button>
+  <button class="tab" data-mode="daily">Daily</button>
+ </div>
+ <div id="leaderboard" style="margin-top:9px"><div class="empty">Player ratings load after club members.</div></div>
+</section>
+
+<section class="card span-6">
+ <div class="section-head"><h2 class="section-title"><i class="fa-solid fa-compass"></i> Club shortcuts</h2><span class="tag">QUICK ACCESS</span></div>
+ <div class="quick-links">
+  <a class="quick-link" href="https://www.chess.com/club/mentalist/news" target="_blank" rel="noopener"><i class="fa-solid fa-bullhorn"></i> News</a>
+  <a class="quick-link" href="https://www.chess.com/club/mentalist/forum" target="_blank" rel="noopener"><i class="fa-solid fa-comments"></i> Forums</a>
+  <a class="quick-link" href="https://www.chess.com/club/mentalist/events" target="_blank" rel="noopener"><i class="fa-solid fa-calendar-days"></i> Events</a>
+  <a class="quick-link" href="https://www.chess.com/club/mentalist/members" target="_blank" rel="noopener"><i class="fa-solid fa-users"></i> Members</a>
+  <a class="quick-link" href="https://www.chess.com/club/mentalist/matches" target="_blank" rel="noopener"><i class="fa-solid fa-trophy"></i> Matches</a>
+ </div>
+ <div class="section-head" style="margin:15px 0 8px"><h2 class="section-title"><i class="fa-solid fa-share-nodes"></i> Invite a friend</h2></div>
+ <div class="invite-box" id="inviteText">Join MENTALIST on Chess.com! Play, compete, and meet other chess players: https://www.chess.com/club/mentalist</div>
+ <button class="btn gold" id="copyInvite" style="margin-top:8px"><i class="fa-regular fa-copy"></i> COPY INVITATION</button>
+ <div class="small muted" id="copyStatus" style="margin-top:6px" aria-live="polite"></div>
 </section>
 
 <section class="card span-8">
-  <div class="section-head">
-    <h2 class="section-title"><i class="fa-solid fa-address-book"></i> Club members</h2>
-    <span class="tag" id="shownCount">0 MEMBERS</span>
-  </div>
-  <div class="toolbar">
-    <input class="field search" id="search" placeholder="Search usernames…" autocomplete="off">
-    <select class="field" id="filter">
-      <option value="all">All members</option>
-      <option value="weekly">Active this week</option>
-      <option value="new">Joined in 7 days</option>
-      <option value="titled">Titled players</option>
-      <option value="admins">Club admins</option>
-    </select>
-    <select class="field" id="sort">
-      <option value="newest">Newest first</option>
-      <option value="rating">Highest rating</option>
-      <option value="az">Username A–Z</option>
-    </select>
-  </div>
-  <div class="member-list" id="memberList">
-    <div class="empty">Loading the official member list…</div>
-  </div>
-  <div class="small muted" id="ratingProgress" style="margin-top:10px"></div>
+ <div class="section-head"><h2 class="section-title"><i class="fa-solid fa-address-book"></i> Club members</h2><span class="tag" id="shownCount">0 MEMBERS</span></div>
+ <div class="toolbar">
+  <input class="field search" id="search" placeholder="Search usernames…" autocomplete="off">
+  <select class="field" id="filter">
+   <option value="all">All members</option>
+   <option value="weekly">Active weekly</option>
+   <option value="monthly">Active monthly</option>
+   <option value="new">Joined in 7 days</option>
+   <option value="titled">Titled players</option>
+   <option value="admins">Club admins</option>
+  </select>
+  <select class="field" id="sort">
+   <option value="newest">Newest first</option>
+   <option value="rating">Highest blitz</option>
+   <option value="az">Username A–Z</option>
+  </select>
+ </div>
+ <div class="member-list" id="memberList"><div class="empty">Loading the official member activity list…</div></div>
+ <div class="small muted" id="ratingProgress" style="margin-top:8px"></div>
 </section>
 
 <section class="card span-4">
-  <div class="section-head">
-    <h2 class="section-title"><i class="fa-solid fa-crown"></i> Newest members</h2>
-  </div>
-  <div id="newest"><div class="empty">Waiting for data…</div></div>
-
-  <div class="section-head" style="margin-top:20px">
-    <h2 class="section-title"><i class="fa-solid fa-shield-halved"></i> Club staff</h2>
-    <span class="tag" id="adminCount">—</span>
-  </div>
-  <div class="staff" id="staff">
-    <div class="empty">Staff list loads from club profile.</div>
-  </div>
+ <div class="section-head"><h2 class="section-title"><i class="fa-solid fa-crown"></i> Newest members</h2></div>
+ <div id="newest"><div class="empty">Waiting for data…</div></div>
+ <div class="section-head" style="margin-top:16px"><h2 class="section-title"><i class="fa-solid fa-shield-halved"></i> Club staff</h2><span class="tag" id="adminCount">—</span></div>
+ <div class="staff" id="staff"><div class="empty">Staff list loads from club profile.</div></div>
 </section>
 
 <section class="card span-6">
-  <div class="section-head">
-    <h2 class="section-title"><i class="fa-solid fa-trophy"></i> Team matches</h2>
-    <span class="tag">CLUB MATCHES</span>
-  </div>
-  <div id="matches"><div class="empty">Loading match schedule…</div></div>
+ <div class="section-head"><h2 class="section-title"><i class="fa-solid fa-trophy"></i> Team matches</h2><span class="tag">CLUB MATCHES</span></div>
+ <div id="matches"><div class="empty">Loading match schedule…</div></div>
 </section>
 
 <section class="card span-6">
-  <div class="section-head">
-    <h2 class="section-title"><i class="fa-solid fa-earth-americas"></i> World clock</h2>
-    <span class="tag">LIVE TIME</span>
-  </div>
-  <div class="clock-grid" id="clocks"></div>
+ <div class="section-head"><h2 class="section-title"><i class="fa-solid fa-earth-americas"></i> World clock</h2><span class="tag">LIVE TIME</span></div>
+ <div class="clock-grid" id="clocks"></div>
 </section>
 
 </div>
 
 <footer class="footer">
-  MENTALIST · INDEPENDENT COMMUNITY PROJECT · NOT AFFILIATED WITH OR ENDORSED BY CHESS.COM
-  <br>
-  <span id="lastSync">No successful sync yet</span> ·
-  <a href="https://www.chess.com/club/mentalist" target="_blank" rel="noopener">Chess.com club page</a>
+ MENTALIST · INDEPENDENT COMMUNITY PROJECT · NOT AFFILIATED WITH OR ENDORSED BY CHESS.COM
+ <br><span id="lastSync">No successful sync yet</span>
+ <br><a href="https://www.chess.com/club/mentalist" target="_blank" rel="noopener">Visit the Chess.com club</a>
+ <br><button class="btn back-top" id="backTop"><i class="fa-solid fa-arrow-up"></i> BACK TO TOP</button>
 </footer>
-
 </main>
 
 <script>
-(() => {
+(()=>{
 "use strict";
 
-const API="https://api.chess.com/pub";
-const CLUB="mentalist";
-
+const API="https://api.chess.com/pub",CLUB="mentalist";
 const MODES={
   blitz:"chess_blitz",
   bullet:"chess_bullet",
   rapid:"chess_rapid",
   daily:"chess_daily"
 };
-
+const TITLE_CODES=["GM","WGM","IM","WIM","FM","WFM","NM","WNM","CM","WCM"];
 const $=id=>document.getElementById(id);
-
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
 }[c]));
 
-let club=null;
-let members=[];
-let weekly=new Set();
-let admins=new Set();
-let ratings={};
-let titles={};
-let activeMode="blitz";
-let busy=false;
-let lastSuccessful=null;
-
-const titleCodes=[
-  "GM","WGM","IM","WIM","FM",
-  "WFM","NM","WNM","CM","WCM"
-];
+let club=null,members=[],weekly=new Set(),monthly=new Set();
+let admins=new Set(),ratings={},titles={},activeMode="blitz",busy=false;
 
 const cache={
   get(k){
-    try{
-      return JSON.parse(localStorage.getItem("mentalist_"+k)||"null");
-    }catch{
-      return null;
-    }
+    try{return JSON.parse(localStorage.getItem("mentalist_"+k)||"null")}
+    catch{return null}
   },
   set(k,v){
-    try{
-      localStorage.setItem("mentalist_"+k,JSON.stringify(v));
-    }catch{}
+    try{localStorage.setItem("mentalist_"+k,JSON.stringify(v))}
+    catch{}
   }
 };
 
 function setSync(ok,msg){
-  $("sync").innerHTML=
-    `<span class="dot ${ok?"live":""}"></span><span>${esc(msg)}</span>`;
+  $("sync").innerHTML=`<span class="dot ${ok?"live":""}"></span><span>${esc(msg)}</span>`;
 }
-
 function memberHref(u){
   return "https://www.chess.com/member/"+encodeURIComponent(u);
 }
-
 function ratingFor(m,mode=activeMode){
   const n=ratings[m.username]?.[MODES[mode]];
   return Number.isFinite(n)?n:null;
 }
-
-function titleFor(u){
-  return titles[u]||"";
+function titleFor(u){return titles[u]||""}
+function joinedRecently(m,days){
+  return m.joined>0&&(Date.now()/1000-m.joined)<=days*86400;
 }
 
-function joinedRecently(m,days){
-  return m.joined>0 && (Date.now()/1000-m.joined)<=days*86400;
+/* Clean Chess.com HTML descriptions and decode escaped markup */
+function cleanDescription(raw){
+  if(!raw)return "A community for competitive chess, blitz and bullet arenas, team events, and good company. Join the club and make your next move count.";
+  let value=String(raw);
+
+  for(let i=0;i<2;i++){
+    value=value
+      .replace(/<br\s*\/?\s*>/gi,"\n")
+      .replace(/<\/(p|div|li|h[1-6])\s*>/gi,"\n")
+      .replace(/<(p|div|li|h[1-6])\b[^>]*>/gi,"");
+
+    const doc=new DOMParser().parseFromString(value,"text/html");
+    doc.querySelectorAll("script,style,iframe,object").forEach(n=>n.remove());
+    const next=doc.body.textContent||"";
+    if(next===value)break;
+    value=next;
+  }
+
+  return value
+    .replace(/\u00a0|&nbsp;/gi," ")
+    .replace(/[ \t]+\n/g,"\n")
+    .replace(/\n{3,}/g,"\n\n")
+    .trim()||"Welcome to MENTALIST!";
 }
 
 function row(m,mode=activeMode){
   const r=ratingFor(m,mode);
   const t=titleFor(m.username);
+  const joined=m.joined
+    ?"Joined "+new Date(m.joined*1000).toLocaleDateString()
+    :"Join date unavailable";
+  const staff=admins.has(m.username)
+    ?' <i class="fa-solid fa-shield-halved muted" title="Club admin"></i>'
+    :"";
+  const activity=weekly.has(m.username)
+    ?" · Active weekly"
+    :monthly.has(m.username)?" · Active monthly":"";
 
-  return `
-    <a class="member" href="${memberHref(m.username)}" target="_blank" rel="noopener">
-      <span class="avatar">${esc(m.username.slice(0,1).toUpperCase())}</span>
-      <span class="member-main">
-        <span class="username">
-          ${esc(m.username)}
-          ${t?`<span class="title">${esc(t)}</span>`:""}
-          ${admins.has(m.username)?' <i class="fa-solid fa-shield-halved muted" title="Club admin"></i>':""}
-        </span>
-        <span class="member-meta">
-          ${m.joined?`Joined ${new Date(m.joined*1000).toLocaleDateString()}`:"Join date unavailable"}
-          ${weekly.has(m.username)?" · Active this week":""}
-        </span>
-      </span>
-      <span class="rating">
-        ${r===null?"—":r}
-        <small>${r===null?"rating unavailable":mode.toUpperCase()}</small>
-      </span>
-    </a>
-  `;
+  return `<a class="member" href="${memberHref(m.username)}" target="_blank" rel="noopener">
+    <span class="avatar">${esc(m.username.slice(0,1).toUpperCase())}</span>
+    <span class="member-main">
+      <span class="username">${esc(m.username)}${t?`<span class="title">${esc(t)}</span>`:""}${staff}</span>
+      <span class="member-meta">${esc(joined)}${activity}</span>
+    </span>
+    <span class="rating">${r===null?"—":r}
+      <small>${r===null?"rating unavailable":mode.toUpperCase()}</small>
+    </span>
+  </a>`;
 }
 
 function renderGrowth(){
@@ -896,9 +593,7 @@ function renderGrowth(){
   $("goalValue").textContent=`${n.toLocaleString()} / ${next.toLocaleString()}`;
   $("goalPct").textContent=pct+"%";
   $("goalBar").style.width=pct+"%";
-  $("goalRemaining").textContent=
-    `${Math.max(0,next-n)} more to reach the next milestone`;
-
+  $("goalRemaining").textContent=`${Math.max(0,next-n)} more to reach the next milestone`;
   $("milestones").innerHTML=goals.map(x=>
     `<span class="milestone ${n>=x?"done":""}">${n>=x?"✓ ":""}${x.toLocaleString()}</span>`
   ).join("");
@@ -910,18 +605,18 @@ function renderMembers(){
   const f=$("filter").value;
   const s=$("sort").value;
 
-  if(q) arr=arr.filter(m=>m.username.toLowerCase().includes(q));
-  if(f==="weekly") arr=arr.filter(m=>weekly.has(m.username));
-  if(f==="new") arr=arr.filter(m=>joinedRecently(m,7));
-  if(f==="titled") arr=arr.filter(m=>titleFor(m.username));
-  if(f==="admins") arr=arr.filter(m=>admins.has(m.username));
+  if(q)arr=arr.filter(m=>m.username.toLowerCase().includes(q));
+  if(f==="weekly")arr=arr.filter(m=>weekly.has(m.username));
+  if(f==="monthly")arr=arr.filter(m=>monthly.has(m.username));
+  if(f==="new")arr=arr.filter(m=>joinedRecently(m,7));
+  if(f==="titled")arr=arr.filter(m=>titleFor(m.username));
+  if(f==="admins")arr=arr.filter(m=>admins.has(m.username));
 
-  if(s==="newest") arr.sort((a,b)=>(b.joined||0)-(a.joined||0));
-  if(s==="rating") arr.sort((a,b)=>(ratingFor(b,"blitz")||0)-(ratingFor(a,"blitz")||0));
-  if(s==="az") arr.sort((a,b)=>a.username.localeCompare(b.username));
+  if(s==="newest")arr.sort((a,b)=>(b.joined||0)-(a.joined||0));
+  if(s==="rating")arr.sort((a,b)=>(ratingFor(b,"blitz")||0)-(ratingFor(a,"blitz")||0));
+  if(s==="az")arr.sort((a,b)=>a.username.localeCompare(b.username));
 
   $("shownCount").textContent=arr.length+" MEMBERS";
-
   $("memberList").innerHTML=arr.length
     ?arr.map(m=>row(m)).join("")
     :'<div class="empty">No members match those filters.</div>';
@@ -935,8 +630,8 @@ function renderLeaderboard(){
 
   $("leaderboard").innerHTML=arr.length
     ?arr.map((m,i)=>`
-      <div style="display:flex;align-items:center;gap:8px">
-        <span class="mono muted" style="width:22px;font-size:11px">#${i+1}</span>
+      <div style="display:flex;align-items:center;gap:6px">
+        <span class="mono muted" style="width:19px;font-size:10px">#${i+1}</span>
         <span style="flex:1;min-width:0">${row(m)}</span>
       </div>
     `).join("")
@@ -945,24 +640,23 @@ function renderLeaderboard(){
 
 function renderNewest(){
   const arr=[...members]
-    .sort((a,b)=>(b.joined||0)-(a.joined||0))
-    .slice(0,6);
+    .filter(m=>m.joined)
+    .sort((a,b)=>b.joined-a.joined)
+    .slice(0,5);
 
   $("newest").innerHTML=arr.length
     ?arr.map(m=>row(m)).join("")
-    :'<div class="empty">No member records available.</div>';
+    :'<div class="empty">No join dates were supplied in the activity list.</div>';
 }
 
 function renderStaff(){
   const list=[...admins].sort();
-
   $("adminCount").textContent=list.length+" ADMINS";
 
   $("staff").innerHTML=list.length
     ?list.map(u=>`
       <a href="${memberHref(u)}" target="_blank" rel="noopener">
-        <i class="fa-solid fa-shield-halved" style="color:var(--gold)"></i>
-        ${esc(u)}
+        <i class="fa-solid fa-shield-halved" style="color:var(--gold)"></i> ${esc(u)}
       </a>
     `).join("")
     :'<div class="empty">No public admin list returned.</div>';
@@ -992,26 +686,20 @@ function renderMatches(data){
 function renderAll(){
   if(!club)return;
 
-  $("membersCount").textContent=
-    (club.members_count??members.length).toLocaleString();
-
+  $("membersCount").textContent=(club.members_count??members.length).toLocaleString();
   $("activeCount").textContent=weekly.size.toLocaleString();
-
+  $("weeklyActivity").textContent=weekly.size.toLocaleString();
+  $("monthlyActivity").textContent=monthly.size.toLocaleString();
+  $("allActivity").textContent=members.length.toLocaleString();
   $("averageRating").textContent=club.average_daily_rating??"—";
-
-  const joined=members.filter(m=>joinedRecently(m,7)).length;
-  $("joined7").textContent=joined;
-
-  $("description").textContent=club.description||
-    "A community for competitive chess, blitz and bullet arenas, team events, and good company. Join the club and make your next move count.";
-
+  $("joined7").textContent=members.filter(m=>joinedRecently(m,7)).length;
+  $("description").textContent=cleanDescription(club.description);
   $("visibility").textContent=(club.visibility||"public").toUpperCase()+" CLUB";
-
-  $("created").textContent="ESTABLISHED "+
-    (club.created
+  $("created").textContent="ESTABLISHED "+(
+    club.created
       ?new Date(club.created*1000).toLocaleDateString(undefined,{month:"short",year:"numeric"})
-      :"—");
-
+      :"—"
+  );
   $("dataStatus").textContent="API DATA LOADED";
 
   renderGrowth();
@@ -1026,9 +714,7 @@ async function fetchJSON(url){
     headers:{Accept:"application/json"},
     cache:"no-store"
   });
-
   if(!r.ok)throw new Error(`${r.status} ${r.statusText}`);
-
   return r.json();
 }
 
@@ -1036,7 +722,7 @@ async function loadTitles(){
   const cached=cache.get("titles");
   if(cached)titles=cached;
 
-  for(const code of titleCodes){
+  for(const code of TITLE_CODES){
     try{
       const d=await fetchJSON(`${API}/titled/${code}`);
       for(const u of d.players||[])titles[u]=code;
@@ -1044,26 +730,23 @@ async function loadTitles(){
       console.warn("Title endpoint",code,e);
     }
   }
-
   cache.set("titles",titles);
 }
 
 async function loadRatings(){
   const cached=cache.get("ratings");
+  const cachedAt=cache.get("ratings_at")||0;
   if(cached)ratings=cached;
 
-  const targets=members.filter(m=>!ratings[m.username]);
+  const stale=Date.now()-cachedAt>6*60*60*1000;
+  const targets=members.filter(m=>!ratings[m.username]||stale);
   let done=0;
 
-  $("ratingProgress").textContent=
-    `Loading player ratings: 0 / ${targets.length}`;
+  $("ratingProgress").textContent=`Loading player ratings: 0 / ${targets.length}`;
 
   for(const m of targets){
     try{
-      const d=await fetchJSON(
-        `${API}/player/${encodeURIComponent(m.username)}/stats`
-      );
-
+      const d=await fetchJSON(`${API}/player/${encodeURIComponent(m.username)}/stats`);
       ratings[m.username]={};
 
       for(const key of Object.values(MODES)){
@@ -1077,8 +760,7 @@ async function loadRatings(){
     done++;
 
     if(done%5===0||done===targets.length){
-      $("ratingProgress").textContent=
-        `Loading player ratings: ${done} / ${targets.length}`;
+      $("ratingProgress").textContent=`Loading player ratings: ${done} / ${targets.length}`;
       renderLeaderboard();
     }
 
@@ -1086,20 +768,18 @@ async function loadRatings(){
   }
 
   cache.set("ratings",ratings);
-
+  cache.set("ratings_at",Date.now());
   $("ratingProgress").textContent=
-    `Ratings loaded for ${Object.keys(ratings).length} players. Some player profiles may not publish every time control.`;
+    `Ratings checked for ${Object.keys(ratings).length} players. Not every profile publishes all time controls.`;
 }
 
 async function refresh(){
   if(busy)return;
-
   busy=true;
-  $("refresh").disabled=true;
-  $("refresh").innerHTML=
-    '<i class="fa-solid fa-spinner fa-spin"></i><span>SYNCING</span>';
 
-  setSync(false,"Requesting Chess.com data…");
+  $("refresh").disabled=true;
+  $("refresh").innerHTML='<i class="fa-solid fa-spinner fa-spin"></i><span>SYNCING</span>';
+  setSync(false,"Requesting data…");
 
   try{
     const [c,m,matchData]=await Promise.all([
@@ -1109,15 +789,12 @@ async function refresh(){
     ]);
 
     club=c;
-
     const map=new Map();
 
     for(const group of ["all_time","monthly","weekly"]){
       for(const x of m[group]||[]){
         if(!x.username)continue;
-
         const old=map.get(x.username);
-
         if(!old||(x.joined||0)>(old.joined||0)){
           map.set(x.username,{
             username:x.username,
@@ -1128,67 +805,44 @@ async function refresh(){
     }
 
     members=[...map.values()];
-
     weekly=new Set((m.weekly||[]).map(x=>x.username));
-
-    admins=new Set(
-      (c.admin||[]).map(x=>
-        String(x).split("/").filter(Boolean).pop().toLowerCase()
-      )
-    );
+    monthly=new Set((m.monthly||[]).map(x=>x.username));
+    admins=new Set((c.admin||[]).map(x=>
+      String(x).split("/").filter(Boolean).pop().toLowerCase()
+    ));
 
     renderAll();
     renderMatches(matchData);
 
-    lastSuccessful=new Date();
-
-    $("lastSync").textContent=
-      "Last successful request: "+lastSuccessful.toLocaleString();
-
-    setSync(
-      true,
-      "Connected · "+lastSuccessful.toLocaleTimeString([],{
-        hour:"2-digit",
-        minute:"2-digit"
-      })
-    );
+    $("lastSync").textContent="Last successful request: "+new Date().toLocaleString();
+    setSync(true,"Connected · "+new Date().toLocaleTimeString([],{
+      hour:"2-digit",minute:"2-digit"
+    }));
 
     cache.set("club",c);
     cache.set("members",m);
 
-    await Promise.all([
-      loadTitles(),
-      loadRatings()
-    ]);
-
+    await Promise.all([loadTitles(),loadRatings()]);
     renderAll();
 
-    setSync(
-      true,
-      "Synced · "+new Date().toLocaleTimeString([],{
-        hour:"2-digit",
-        minute:"2-digit"
-      })
-    );
+    setSync(true,"Synced · "+new Date().toLocaleTimeString([],{
+      hour:"2-digit",minute:"2-digit"
+    }));
 
   }catch(e){
     console.error(e);
-
     setSync(false,"Connection failed");
     $("dataStatus").textContent="API ERROR";
-
     $("memberList").innerHTML=`
       <div class="empty error">
         Could not load Chess.com data: ${esc(e.message)}
         <br>Try again later or check the API connection.
       </div>
     `;
-
   }finally{
     busy=false;
     $("refresh").disabled=false;
-    $("refresh").innerHTML=
-      '<i class="fa-solid fa-rotate-right"></i><span>REFRESH</span>';
+    $("refresh").innerHTML='<i class="fa-solid fa-rotate-right"></i><span>REFRESH</span>';
   }
 }
 
@@ -1205,27 +859,26 @@ const cities=[
 
 function clock(){
   const now=new Date();
-
   $("clocks").innerHTML=cities.map(([n,z])=>`
     <div class="city">
       <div class="city-name">${n}</div>
-      <div class="city-time">
-        ${new Intl.DateTimeFormat("en-GB",{
-          timeZone:z,
-          hour:"2-digit",
-          minute:"2-digit",
-          hour12:false
-        }).format(now)}
-      </div>
-      <div class="city-date">
-        ${new Intl.DateTimeFormat("en-US",{
-          timeZone:z,
-          month:"short",
-          day:"numeric"
-        }).format(now)}
-      </div>
+      <div class="city-time">${new Intl.DateTimeFormat("en-GB",{
+        timeZone:z,hour:"2-digit",minute:"2-digit",hour12:false
+      }).format(now)}</div>
+      <div class="city-date">${new Intl.DateTimeFormat("en-US",{
+        timeZone:z,month:"short",day:"numeric"
+      }).format(now)}</div>
     </div>
   `).join("");
+}
+
+async function copyText(value){
+  try{
+    await navigator.clipboard.writeText(value);
+    $("copyStatus").textContent="Invitation copied! Share it with a friend.";
+  }catch{
+    $("copyStatus").textContent="Copy is unavailable in this browser. Select and copy the invitation text above.";
+  }
 }
 
 $("refresh").addEventListener("click",refresh);
@@ -1238,14 +891,20 @@ $("ratingTabs").addEventListener("click",e=>{
   if(!b)return;
 
   activeMode=b.dataset.mode;
-
   document.querySelectorAll("#ratingTabs .tab").forEach(x=>
     x.classList.toggle("active",x===b)
   );
-
   renderLeaderboard();
   renderMembers();
 });
+
+$("copyInvite").addEventListener("click",()=>
+  copyText($("inviteText").textContent)
+);
+
+$("backTop").addEventListener("click",()=>
+  window.scrollTo({top:0,behavior:"smooth"})
+);
 
 clock();
 setInterval(clock,1000);
@@ -1255,7 +914,6 @@ const oldMembers=cache.get("members");
 
 if(oldClub&&oldMembers){
   club=oldClub;
-
   const map=new Map();
 
   for(const g of ["all_time","monthly","weekly"]){
@@ -1270,15 +928,11 @@ if(oldClub&&oldMembers){
   }
 
   members=[...map.values()];
-
   weekly=new Set((oldMembers.weekly||[]).map(x=>x.username));
-
-  admins=new Set(
-    (club.admin||[]).map(x=>
-      String(x).split("/").filter(Boolean).pop().toLowerCase()
-    )
-  );
-
+  monthly=new Set((oldMembers.monthly||[]).map(x=>x.username));
+  admins=new Set((club.admin||[]).map(x=>
+    String(x).split("/").filter(Boolean).pop().toLowerCase()
+  ));
   titles=cache.get("titles")||{};
   ratings=cache.get("ratings")||{};
 
@@ -1287,7 +941,6 @@ if(oldClub&&oldMembers){
 }
 
 refresh();
-
 })();
 </script>
 </body>
